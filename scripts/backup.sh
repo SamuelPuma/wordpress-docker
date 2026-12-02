@@ -40,7 +40,7 @@ docker compose exec -T db sh -c '
 # Copia de wp-content
 echo "-> Empaquetando wp-content..."
 
-docker compose exec -T wordpress tar -czf - -C /var/www/html wp-content > "$F_WP"
+MSYS_NO_PATHCONV=1 docker compose exec -T wordpress tar -czf - -C /var/www/html wp-content > "$F_WP"
 
 # Verificar archivos
 gzip -t "$F_DB" "$F_WP"
